@@ -1,0 +1,341 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<div class="container py-5">
+
+    <!-- Cafe Header -->
+    <div class="d-flex flex-wrap justify-content-between align-items-center mb-4">
+
+        <div>
+            <h1 class="fw-bold mb-2">The Coffee Corner</h1>
+
+            <p class="text-secondary mb-2">
+                <i class="bi bi-geo-alt-fill"></i>
+                Downtown, Guadalajara, Jalisco
+            </p>
+
+            <span class="badge bg-warning text-dark">
+                <i class="bi bi-star-fill"></i> 4.8 (120 reviews)
+            </span>
+        </div>
+
+        <div class="d-flex gap-2 mt-3 mt-md-0">
+            <button class="btn btn-outline-primary">
+                <i class="bi bi-heart"></i> Save
+            </button>
+
+            <button class="btn btn-python">
+                <i class="bi bi-share"></i> Share
+            </button>
+
+            <form action="{{ url_for('delete_cafe', cafe_id=cafe.id) }}" method="POST" style="display: inline;">
+                <button type="submit" class="btn btn-python" onclick="return confirm('Delete this cafe?');">
+                    <i class="bi bi-trash"></i> Delete
+                </button>
+            </form>
+
+        </div>
+
+    </div>
+
+
+    <!-- Cafe Gallery -->
+    <div class="row g-3 mb-5">
+
+        <div class="col-lg-8">
+            <img
+                src="{{ cafe.img_url}}"
+                class="img-fluid rounded-4 w-100 cafe-main-image"
+                alt="Coffee shop interior"
+            >
+        </div>
+    </div>
+
+
+    <!-- Main Content -->
+    <div class="row g-4">
+
+        <!-- Left Column -->
+        <div class="col-lg-8">
+
+            <!-- About -->
+            <div class="card border-0 shadow-sm rounded-4 mb-4">
+                <div class="card-body p-4">
+
+                    <h4 class="fw-bold mb-3">About this cafe</h4>
+
+                    <p class="text-secondary">
+                        The Coffee Corner is a cozy coffee shop
+                        perfect for students, freelancers, and
+                        remote workers. Enjoy specialty coffee,
+                        comfortable seating, and a friendly
+                        environment.
+                    </p>
+
+                    <hr>
+
+                    <div class="row g-3">
+
+                        <div class="col-md-4">
+                            <small class="text-secondary">Price range</small>
+                            <h6 class="fw-bold">$$ - Moderate</h6>
+                        </div>
+
+                        <div class="col-md-4">
+                            <small class="text-secondary">Atmosphere</small>
+                            <h6 class="fw-bold">Cozy & Quiet</h6>
+                        </div>
+
+                        <div class="col-md-4">
+                            <small class="text-secondary">Best for</small>
+                            <h6 class="fw-bold">Working & Studying</h6>
+                        </div>
+
+                    </div>
+
+                </div>
+            </div>
+
+
+            <!-- Amenities -->
+            <div class="card border-0 shadow-sm rounded-4 mb-4">
+                <div class="card-body p-4">
+
+                    <h4 class="fw-bold mb-4">Amenities & Facilities</h4>
+
+                    <div class="row g-4">
+
+                        <div class="col-md-6">
+                            <div class="d-flex gap-3">
+                                <i class="bi bi-wifi fs-3 text-primary"></i>
+                                <div>
+                                    <h6 class="fw-bold mb-1">Free Wi-Fi</h6>
+                                    <small class="text-secondary">
+                                        Available for customers
+                                    </small>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="col-md-6">
+                            <div class="d-flex gap-3">
+                                <i class="bi bi-plug fs-3 text-primary"></i>
+                                <div>
+                                    <h6 class="fw-bold mb-1">Power Outlets</h6>
+                                    <small class="text-secondary">
+                                        Available near most tables
+                                    </small>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="col-md-6">
+                            <div class="d-flex gap-3">
+                                <i class="bi bi-chair fs-3 text-primary"></i>
+                                <div>
+                                    <h6 class="fw-bold mb-1">Seating</h6>
+                                    <small class="text-secondary">
+                                        Approximately 35 seats
+                                    </small>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="col-md-6">
+                            <div class="d-flex gap-3">
+                                <i class="bi bi-volume-down fs-3 text-primary"></i>
+                                <div>
+                                    <h6 class="fw-bold mb-1">Noise Level</h6>
+                                    <small class="text-secondary">
+                                        Generally quiet
+                                    </small>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="col-md-6">
+                            <div class="d-flex gap-3">
+                                <i class="bi bi-snow fs-3 text-primary"></i>
+                                <div>
+                                    <h6 class="fw-bold mb-1">Air Conditioning</h6>
+                                    <small class="text-secondary">
+                                        Available
+                                    </small>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="col-md-6">
+                            <div class="d-flex gap-3">
+                                <i class="bi bi-p-circle fs-3 text-primary"></i>
+                                <div>
+                                    <h6 class="fw-bold mb-1">Parking</h6>
+                                    <small class="text-secondary">
+                                        Street parking nearby
+                                    </small>
+                                </div>
+                            </div>
+                        </div>
+
+                    </div>
+
+                </div>
+            </div>
+
+
+            <!-- Reviews -->
+            <div class="card border-0 shadow-sm rounded-4 mb-4">
+                <div class="card-body p-4">
+
+                    <h4 class="fw-bold mb-4">Customer Reviews</h4>
+
+                    <div class="d-flex gap-3 mb-4">
+
+                        <div class="rounded-circle bg-primary text-white
+                                    d-flex align-items-center justify-content-center"
+                             style="width:45px;height:45px;">
+                            JD
+                        </div>
+
+                        <div>
+                            <h6 class="fw-bold mb-1">John Doe</h6>
+
+                            <span class="text-warning">
+                                ★★★★★
+                            </span>
+
+                            <p class="text-secondary mt-2">
+                                Great place to work! The Wi-Fi is fast
+                                and there are plenty of power outlets.
+                            </p>
+                        </div>
+
+                    </div>
+
+                    <hr>
+
+                    <div class="d-flex gap-3">
+
+                        <div class="rounded-circle bg-warning text-dark
+                                    d-flex align-items-center justify-content-center"
+                             style="width:45px;height:45px;">
+                            AM
+                        </div>
+
+                        <div>
+                            <h6 class="fw-bold mb-1">Ana Martinez</h6>
+
+                            <span class="text-warning">
+                                ★★★★☆
+                            </span>
+
+                            <p class="text-secondary mt-2">
+                                Nice atmosphere and good coffee.
+                                It can get busy during the afternoon.
+                            </p>
+                        </div>
+
+                    </div>
+
+                    <button class="btn btn-outline-primary mt-3">
+                        See all reviews
+                    </button>
+
+                </div>
+            </div>
+
+        </div>
+
+
+        <!-- Right Column -->
+        <div class="col-lg-4">
+
+            <!-- Opening Hours -->
+            <div class="card border-0 shadow-sm rounded-4 mb-4">
+                <div class="card-body p-4">
+
+                    <h5 class="fw-bold mb-3">
+                        <i class="bi bi-clock text-primary"></i>
+                        Opening Hours
+                    </h5>
+
+                    <div class="d-flex justify-content-between mb-2">
+                        <span>Monday - Friday</span>
+                        <strong>8 AM - 9 PM</strong>
+                    </div>
+
+                    <div class="d-flex justify-content-between mb-2">
+                        <span>Saturday</span>
+                        <strong>9 AM - 10 PM</strong>
+                    </div>
+
+                    <div class="d-flex justify-content-between">
+                        <span>Sunday</span>
+                        <strong>9 AM - 6 PM</strong>
+                    </div>
+
+                </div>
+            </div>
+
+
+            <!-- Location -->
+            <div class="card border-0 shadow-sm rounded-4 mb-4">
+                <div class="card-body p-4">
+
+                    <h5 class="fw-bold mb-3">
+                        <i class="bi bi-geo-alt text-primary"></i>
+                        Location
+                    </h5>
+
+                    <p class="text-secondary">
+                        Av. Chapultepec 123,
+                        Guadalajara, Jalisco, Mexico
+                    </p>
+
+                    <div class="ratio ratio-4x3 rounded-3 overflow-hidden">
+                        <iframe
+                            src="https://www.openstreetmap.org/export/embed.html?bbox=-103.37%2C20.66%2C-103.35%2C20.68&layer=mapnik"
+                            loading="lazy"
+                            title="Cafe location map">
+                        </iframe>
+                    </div>
+
+                    <a href="#" class="btn btn-python w-100 mt-3">
+                        <i class="bi bi-map"></i> Get Directions
+                    </a>
+
+                </div>
+            </div>
+
+
+            <!-- Contact -->
+            <div class="card border-0 shadow-sm rounded-4">
+                <div class="card-body p-4">
+
+                    <h5 class="fw-bold mb-3">Contact Information</h5>
+
+                    <p class="text-secondary">
+                        <i class="bi bi-telephone text-primary"></i>
+                        +52 33 1234 5678
+                    </p>
+
+                    <p class="text-secondary">
+                        <i class="bi bi-instagram text-primary"></i>
+                        @thecoffeecorner
+                    </p>
+
+                    <button class="btn btn-outline-primary w-100">
+                        Visit Website
+                    </button>
+
+                </div>
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+{% endblock %}

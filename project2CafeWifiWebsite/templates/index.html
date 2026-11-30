@@ -1,5 +1,20 @@
-{% extends "base.html" %}
+{% include "header.html" %}
+
 {% block content %}
+
+ {% if not logged_in: %}
+  <a href="{{ url_for('login') }}" class="btn btn-primary btn-block btn-large"
+    >Login</a
+  >
+  <a
+    href="{{ url_for('register') }}"
+    class="btn btn-secondary btn-block btn-large"
+    >Register</a
+  >
+  {% else %}
+  <p> (You are already logged in) </p>
+  {% endif %}
+
 <div class="container py-5">
 
     <div class="row g-4">
@@ -38,7 +53,8 @@
                         </span>
 
                         <span class="amenity available">
-                            <i class="bi bi-plug"></i> Toilets
+                            <i class="bi bi-gender-male"></i>
+                            <i class="bi bi-gender-female"></i> Toilets
                         </span>
 
                         <span class="amenity available">
@@ -50,28 +66,23 @@
                         </span>
                         
                         <span class="amenity available">
-                            <i class="bi bi-chair"></i> Seating
+                            <i class="bi bi-people"></i> Seating
                         </span>
 
                         <span class="amenity available">
-                            <i class="bi bi-chair"></i> Coffee Price
+                            <i class="bi bi-coin"></i> Coffee Price
                         </span>
 
-
                     </div>
-
+                    
                     <div class="cafe-details">
-
                         <span class="cafe-price">
                             $$ 
                         </span>
-
-                        <a href="#" class="btn btn-python btn-sm">
+                        <a href="{{ url_for('show_cafe', cafe_id=cafe.id)}}" class="btn btn-python btn-sm">
                             View Details
                         </a>
-
                     </div>
-
                 </div>
             </div>
         </div>
