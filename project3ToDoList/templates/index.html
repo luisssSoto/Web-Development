@@ -1,0 +1,142 @@
+{% from "bootstrap5/form.html" import render_form %} 
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>My To-Do List</title>
+
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css"
+          rel="stylesheet">
+
+    <!-- Bootstrap Icons -->
+    <link rel="stylesheet"
+          href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.1/font/bootstrap-icons.min.css">
+
+    <!-- Custom CSS -->
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+
+<body>
+
+    <div class="container py-5">
+
+        <div class="todo-container">
+
+            <!-- Header -->
+            <header class="todo-header mb-4">
+                <div class="d-flex align-items-center gap-3">
+                    <div class="todo-logo">
+                        <i class="bi bi-check2-square"></i>
+                    </div>
+
+                    <div>
+                        <h1>My Tasks</h1>
+                        <p class="text-muted mb-0">
+                            Organize your day, one task at a time.
+                        </p>
+                    </div>
+                </div>
+            </header>
+
+            <!-- Task Form -->
+            {{ render_form(form, novalidate=True, button_map={"submit": "primary"}) }}
+
+            <!-- Task Statistics -->
+            <div class="task-summary mb-4">
+                <div>
+                    <span id="task-count">0</span>
+                    <small>Tasks left</small>
+                </div>
+
+                <div>
+                    <span id="completed-count">0</span>
+                    <small>Completed</small>
+                </div>
+            </div>
+
+            <!-- Filters -->
+            <div class="task-filters mb-3">
+
+                <button class="filter-btn active"
+                        data-filter="all">
+                    All
+                </button>
+
+                <button class="filter-btn"
+                        data-filter="active">
+                    Active
+                </button>
+
+                <button class="filter-btn"
+                        data-filter="completed">
+                    Completed
+                </button>
+
+            </div>
+
+            <!-- Task List -->
+            <ul id="task-list" class="list-unstyled">
+                {% for task in tasks %}
+                <li class="task-item d-flex align-items-center justify-content-between mb-2">
+                    <div class="d-flex align-items-center gap-2">
+                    
+                    <!-- Form submits directly to Flask when clicked -->
+                    <form action="{{ url_for('toggle_task', task_id=task.id) }}" method="POST" class="m-0">
+                        <input type="checkbox" 
+                            class="form-check-input task-checkbox"
+                            onchange="this.form.submit()"
+                            {% if task.done %} checked {% endif %}>
+                    </form>
+
+                    <!-- Your existing Jinja logic applies the line-through -->
+                    <span class="task-text {% if task.done %} text-decoration-line-through {% endif %}">
+                        {{ task.name }}
+                    </span>
+                    <span class="task-text {% if task.done %} text-decoration-line-through {% endif %}">
+                        Due date: {{ task.due_date.strftime('%Y-%m-%d') if task.due_date else '' }}
+                    </span>
+                    
+                    </div>
+                    <form action="{{ url_for('delete_task', task_id=task.id) }}" method="POST" class="m-0">
+                        <button type="submit" class="btn btn-sm btn-danger delete-btn">
+                            <i class="bi bi-trash"></i>
+                        </button>
+                    </form>
+                </li>
+                {% endfor %}
+            </ul>
+
+
+            <!-- Empty State -->
+            <!-- <div id="empty-state" class="empty-state">
+                <i class="bi bi-clipboard-check"></i>
+                <h5>No tasks yet</h5>
+                <p>Add your first task to get started!</p>
+            </div> -->
+
+            <!-- Footer -->
+            <footer class="todo-footer mt-4">
+                <span>Stay focused. Keep moving forward.</span>
+
+                <button id="clear-completed" class="clear-btn">
+                    Clear completed
+                </button>
+            </footer>
+
+        </div>
+
+    </div>
+
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js">
+    </script>
+
+    <!-- Custom JS -->
+    <script src="{{ url_for('static', filename='js/main.js') }}"></script>
+</body>
+</html>
